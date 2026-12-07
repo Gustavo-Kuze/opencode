@@ -1,5 +1,5 @@
 import { Schema } from "effect"
-import { HttpApiEndpoint, HttpApiGroup, OpenApi } from "effect/http-api"
+import { HttpApiEndpoint, HttpApiGroup, HttpApiSchema, OpenApi } from "effect/http-api"
 import { InvalidRequestError, LocationNotFoundError, ServiceUnavailableError } from "../errors.js"
 
 export const VoiceTransportType = Schema.Literals(["webrtc", "websocket"]).annotate({
@@ -85,6 +85,28 @@ export const VoiceGroup = HttpApiGroup.make("server.voice")
         summary: "Create voice session",
         description:
           "Create a server-brokered voice session using the server's configured provider credentials and return the WebRTC SDP answer or WebSocket ephemeral token.",
+      }),
+    ),
+  )
+  .add(
+    HttpApiEndpoint.post("voice.transcribe", "/api/experimental/voice/transcribe", {
+      query: Schema.Struct({
+        // File extension of the recording, such as webm, mp4, ogg or wav. Groq detects the format from it.
+        ext: Schema.String,
+      }),
+      payload: Schema.Uint8Array.pipe(HttpApiSchema.asUint8Array()),
+      success: Schema.Struct({
+        data: Schema.Struct({
+          text: Schema.String,
+        }),
+      }).annotate({ identifier: "VoiceTranscribeResponse" }),
+      error: [InvalidRequestError, ServiceUnavailableError, LocationNotFoundError],
+    }).annotateMerge(
+      OpenApi.annotations({
+        identifier: "experimental.voice.transcribe",
+        summary: "Transcribe audio",
+        description:
+          "Transcribe a short recording, sent as the raw request body, with the server's Groq credential and the whisper-large-v3-turbo model. Experimental: may change without compatibility guarantees.",
       }),
     ),
   )

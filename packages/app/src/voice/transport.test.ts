@@ -157,7 +157,8 @@ const live = {
 
 function open(models: Voice["models"] = () => Promise.resolve({ models: [live] })) {
   const session = jest.fn<Voice["session"]>(() => Promise.resolve({ transport: { type: "webrtc", sdp: "v=0 answer" } }))
-  const voice: Voice = { models, session }
+  const transcribe = jest.fn<Voice["transcribe"]>(() => Promise.resolve({ text: "" }))
+  const voice: Voice = { models, session, transcribe }
 
   const dropped = jest.fn()
   const transport = new VoiceTransport({ voice, event: () => {}, levels: () => {}, dropped })

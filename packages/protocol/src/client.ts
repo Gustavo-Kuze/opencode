@@ -116,6 +116,7 @@ export const promiseOmitEndpoints = new Set([
 export const effectOmitEndpoints = new Set([
   "fs.read",
   "fs.write",
+  "voice.transcribe",
   "media.get",
   "blob.get",
   "artifacts.view",

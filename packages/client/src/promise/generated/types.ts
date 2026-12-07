@@ -234,6 +234,8 @@ export type VoiceWebRTCTransport = { type: "webrtc"; sdp: string }
 
 export type VoiceWebSocketTransport = { type: "websocket"; url: string; token: string; expiresAt: number }
 
+export type VoiceTranscribeResponse = { data: { text: string } }
+
 export type IntegrationID = string
 
 export type IntegrationMethodID = string
@@ -4308,6 +4310,13 @@ export type ExperimentalVoiceSessionInput = {
 }
 
 export type ExperimentalVoiceSessionOutput = VoiceSessionResponse["data"]
+
+export type ExperimentalVoiceTranscribeInput = {
+  readonly ext: string
+  readonly payload: globalThis.Uint8Array | globalThis.Blob
+}
+
+export type ExperimentalVoiceTranscribeOutput = VoiceTranscribeResponse["data"]
 
 export type ProviderListInput = { readonly location?: { readonly directory?: string | undefined } | undefined }
 

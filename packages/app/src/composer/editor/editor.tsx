@@ -21,6 +21,7 @@ import { Key } from "@solid-primitives/keyed"
 import { FileIcon } from "@opencode/ui/file-icon"
 import { Icon } from "@opencode/ui/icon"
 import { IconButton } from "@opencode/ui/icon-button"
+import { ComposerDictation } from "../dictation"
 import { Loader } from "@opencode/ui/loader"
 import { ProviderModelIcon } from "@/providers/models/provider-group"
 import { useI18n } from "@opencode/ui/context/i18n"
@@ -542,6 +543,10 @@ export function ComposerEditor(props: ComposerEditorProps) {
           </div>
           <Show when={!touch()}>
             <div data-slot="composer-actions" class="flex shrink-0 items-center">
+              <ComposerDictation
+                controller={props.controller}
+                disabled={view.draftOnly || mode() === "shell"}
+              />
               <Show when={mode() === "normal"}>
                 <ComposerEditorAlternateDelivery
                   controller={props.controller}
@@ -1675,6 +1680,7 @@ function ComposerEditorTouchBar(props: { controller: ComposerEditorModel; docked
           onMouseDown={keep}
           onClick={props.controller.attach}
         />
+        <ComposerDictation controller={props.controller} disabled={view.draftOnly} touch />
         <For
           each={
             [
